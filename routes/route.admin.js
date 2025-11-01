@@ -41,7 +41,7 @@ import { verifyAdminToken } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-// 🔐 Auth & Profile
+// 🔐 Auth & Profile hjj
 router.post("/login", adminLogin);
 router.post("/logout", verifyAdminToken, adminLogout);
 router.get("/profile", verifyAdminToken, getAdminProfile);
