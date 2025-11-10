@@ -4,7 +4,7 @@ import supabase from '../resource/dbcon.js'
  * Register a new user (passenger or driver)
  */
 export const register = async (req, res) => {
-    const { email, password, role, fullName, phone } = req.body
+    const { email, password, role, fullname, phone, type, licenseid } = req.body
 
     try {
         // 1. Create user in Supabase Auth
@@ -12,9 +12,16 @@ export const register = async (req, res) => {
             email,
             password,
             options: {
-                data: { role, fullName, phone },
-            },
-        })
+                data: {
+                    fullname,
+                    phone,
+                    role,
+                    type,
+                    licenseid
+                }
+            }
+        });
+
 
         if (error) throw error
 
