@@ -1,98 +1,61 @@
-/*import express from "express";
-import {
-    getAllDrivers,
-    getDriverById,
-    createDriver,
-    updateDriver,
-    deleteDriver,
-    getAllPassengers,
-    getPassengerById,
-    deactivatePassenger,
-    getAllLines,
-    getLineById,
-    createLine,
-    updateLine,
-    deleteLine,
-    getAllTrips,
-    getTripById,
-    createTrip,
-    updateTrip,
-    deleteTrip,
-    getAllVehicles,
-    getVehicleById,
-    createVehicle,
-    updateVehicle,
-    deleteVehicle,
-    getAllPayments,
-    getAllWallets,
-    getWalletById,
-    adjustWallet,
-    getTripReports,
-    getEarningsReport,
-    getAIDemandReport,
-    getSystemSettings,
-    updateSystemSettings,
-    getAdminProfile,
-    updateAdminProfile,
-    adminLogin,
-    adminLogout
-} from "../controllers/adminController.js";
+import express from "express";
+import adminController from "../controllers/adminController.js";
 import { verifyAdminToken } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
 // 🔐 Auth & Profile hjj
-router.post("/login", adminLogin);
-router.post("/logout", verifyAdminToken, adminLogout);
-router.get("/profile", verifyAdminToken, getAdminProfile);
-router.put("/profile", verifyAdminToken, updateAdminProfile);
+router.post("/login", adminController.adminLogin);
+router.post("/logout", verifyAdminToken, adminController.adminLogout);
+router.get("/profile", verifyAdminToken, adminController.getAdminProfile);
+router.put("/profile", verifyAdminToken, adminController.updateAdminProfile);
 
 // 👨‍✈️ Drivers
-router.get("/drivers", verifyAdminToken, getAllDrivers);
-router.get("/drivers/:id", verifyAdminToken, getDriverById);
-router.post("/drivers", verifyAdminToken, createDriver);
-router.put("/drivers/:id", verifyAdminToken, updateDriver);
-router.delete("/drivers/:id", verifyAdminToken, deleteDriver);
+router.get("/drivers", verifyAdminToken, adminController.getAllDrivers);
+router.get("/drivers/:id", verifyAdminToken, adminController.getDriverById);
+router.post("/drivers", verifyAdminToken, adminController.createDriver);
+router.put("/drivers/:id", verifyAdminToken, adminController.updateDriver);
+router.delete("/drivers/:id", verifyAdminToken, adminController.deleteDriver);
 
 // 🧍 Passengers
-router.get("/passengers", verifyAdminToken, getAllPassengers);
-router.get("/passengers/:id", verifyAdminToken, getPassengerById);
-router.delete("/passengers/:id", verifyAdminToken, deactivatePassenger);
+router.get("/passengers", verifyAdminToken, adminController.getAllPassengers);
+router.get("/passengers/:id", verifyAdminToken, adminController.getPassengerById);
+router.delete("/passengers/:id", verifyAdminToken, adminController.deactivatePassenger);
 
 // 🚙 Vehicles
-router.get("/vehicles", verifyAdminToken, getAllVehicles);
-router.get("/vehicles/:id", verifyAdminToken, getVehicleById);
-router.post("/vehicles", verifyAdminToken, createVehicle);
-router.put("/vehicles/:id", verifyAdminToken, updateVehicle);
-router.delete("/vehicles/:id", verifyAdminToken, deleteVehicle);
+router.get("/vehicles", verifyAdminToken, adminController.getAllVehicles);
+router.get("/vehicles/:id", verifyAdminToken, adminController.getVehicleById);
+router.post("/vehicles", verifyAdminToken, adminController.createVehicle);
+router.put("/vehicles/:id", verifyAdminToken, adminController.updateVehicle);
+router.delete("/vehicles/:id", verifyAdminToken, adminController.deleteVehicle);
 
 // 🛣️ Lines & Routes
-router.get("/lines", verifyAdminToken, getAllLines);
-router.get("/lines/:id", verifyAdminToken, getLineById);
-router.post("/lines", verifyAdminToken, createLine);
-router.put("/lines/:id", verifyAdminToken, updateLine);
-router.delete("/lines/:id", verifyAdminToken, deleteLine);
+router.get("/lines", verifyAdminToken, adminController.getAllLines);
+router.get("/lines/:id", verifyAdminToken, adminController.getLineById);
+router.post("/lines", verifyAdminToken, adminController.createLine);
+router.put("/lines/:id", verifyAdminToken, adminController.updateLine);
+router.delete("/lines/:id", verifyAdminToken, adminController.deleteLine);
 
 // 🚐 Trips
-router.get("/trips", verifyAdminToken, getAllTrips);
-router.get("/trips/:id", verifyAdminToken, getTripById);
-router.post("/trips", verifyAdminToken, createTrip);
-router.put("/trips/:id", verifyAdminToken, updateTrip);
-router.delete("/trips/:id", verifyAdminToken, deleteTrip);
+router.get("/trips", verifyAdminToken, adminController.getAllTrips);
+router.get("/trips/:id", verifyAdminToken, adminController.getTripById);
+router.post("/trips", verifyAdminToken, adminController.createTrip);
+router.put("/trips/:id", verifyAdminToken, adminController.updateTrip);
+router.delete("/trips/:id", verifyAdminToken, adminController.deleteTrip);
 
 // 💳 Payments & Wallets
-router.get("/payments", verifyAdminToken, getAllPayments);
-router.get("/wallets", verifyAdminToken, getAllWallets);
-router.get("/wallets/:id", verifyAdminToken, getWalletById);
-router.post("/wallets/adjust", verifyAdminToken, adjustWallet);
+router.get("/payments", verifyAdminToken, adminController.getAllPayments);
+router.get("/wallets", verifyAdminToken, adminController.getAllWallets);
+router.get("/wallets/:id", verifyAdminToken, adminController.getWalletById);
+router.post("/wallets/adjust", verifyAdminToken, adminController.adjustWallet);
 
 // 📊 Reports
-router.get("/reports/trips", verifyAdminToken, getTripReports);
-router.get("/reports/earnings", verifyAdminToken, getEarningsReport);
-router.get("/reports/ai-demand", verifyAdminToken, getAIDemandReport);
+router.get("/reports/trips", verifyAdminToken, adminController.getTripReports);
+router.get("/reports/earnings", verifyAdminToken, adminController.getEarningsReport);
+router.get("/reports/ai-demand", verifyAdminToken, adminController.getAIDemandReport);
 
 // ⚙️ System Settings
-router.get("/settings", verifyAdminToken, getSystemSettings);
-router.put("/settings", verifyAdminToken, updateSystemSettings);
+router.get("/settings", verifyAdminToken, adminController.getSystemSettings);
+router.put("/settings", verifyAdminToken, adminController.updateSystemSettings);
 
-export default router;*/
+export default router;
